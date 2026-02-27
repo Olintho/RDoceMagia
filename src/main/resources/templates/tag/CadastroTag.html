@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html  
+	lang="pt-BR" 
+	xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:th="http://www.thymeleaf.org" 
+	xmlns:rdm="http://rdocemagia.orei.com.br"
+	xmlns:layout="htttp://www.ultraq.net.nz/thymeleaf/layout" 
+	layout:decorate="~{layout/LayoutPadrao}">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>RDM - Cadastro de Tags (Marcas)</title>
+	</head>
+	
+	<body>
+
+		<section layout:fragment="conteudo">
+
+			<div class="page-header">
+				<div class="container-fluid">
+					<div class="row">
+					
+						<div class="col-xs-10">
+							<h1>Cadastro de Tags (Marcas)</h1>
+						</div>
+					
+						<div class="col-xs-2">
+							<div class="aw-page-header-controls">
+								<a class="btn btn-default" th:href="@{/tags}"> 
+									<i class="glyphicon glyphicon-plus-sign"></i><span class="hidden-xs hidden-sm">Pesquisa</span>
+								</a>
+							</div>
+						</div>
+			
+					</div>
+				</div>
+			</div>
+			
+			<div class="container-fluid">
+			
+					<form method="POST" th:object="${tag}" class="form-vertical  js-form-loading" th:action="@{/tags/nova}">
+						
+							<rdm:message />
+					
+						<div class="row">
+							<div class="col-sm-12 form-group rdm-required" rdm:classforerror="descricao">
+								<label for="descricao" class="control-label">Descrição</label> 
+								<input id="descricao" type="text" class="form-control" th:field="*{descricao}" />
+							</div>
+					</div>
+
+					<div class="form-group">
+						<button class="btn  btn-primary" type="submit">Salvar</button>
+					</div>						
+
+					</form>
+					
+			</div>
+	  </section>
+	</body>
+</html>

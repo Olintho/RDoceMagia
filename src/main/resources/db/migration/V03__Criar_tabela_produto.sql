@@ -1,0 +1,21 @@
+CREATE table produto (
+  id BIGINT(20) PRIMARY KEY AUTO_INCREMENT,
+  cod_prod BIGINT(20),
+  cod_prod_interno VARCHAR(18),
+  cod_prod_fornec VARCHAR(18),
+  descricao VARCHAR(128) NOT NULL,
+  descricao_completa TEXT,
+  observacao TEXT,
+  unidade_medida VARCHAR(5), 
+	saldo DECIMAL(12, 3) DEFAULT 0,
+	custo_produto DECIMAL(12, 2) DEFAULT 0,
+	markup DECIMAL(10, 2) DEFAULT 0,
+	preco_venda DECIMAL(12,2) DEFAULT 0,
+	peso_bruto DECIMAL(12, 3) DEFAULT 0,
+	peso_liquido DECIMAL(12,3) DEFAULT 0,
+	altura DECIMAL(12, 2) DEFAULT 0,
+	largura DECIMAL(12, 2) DEFAULT 0,
+	profundidade DECIMAL(12, 2) DEFAULT 0,
+	id_categoria BIGINT(20) NOT NULL,
+FOREIGN KEY (id_categoria) REFERENCES categoria(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

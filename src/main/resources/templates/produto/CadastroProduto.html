@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html  
+	lang="pt-BR" 
+	xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:th="http://www.thymeleaf.org" 
+	xmlns:rdm="http://rdocemagia.orei.com.br"
+	xmlns:layout="htttp://www.ultraq.net.nz/thymeleaf/layout" 
+	layout:decorate="~{layout/LayoutPadrao}">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<title>RDM - Cadastro de Produtos</title>
+		
+		<link rel="stylesheet" th:href="@{/stylesheets/vendors/upload.min.css}">
+	</head>
+	
+	<body>
+
+		<section layout:fragment="conteudo">
+
+			<div class="page-header">
+				<div class="container-fluid">
+					<div class="row">
+					
+						<div class="col-xs-10">
+							<h1>Cadastro de Produtos</h1>
+						</div>
+					
+						<div class="col-xs-2">
+							<div class="aw-page-header-controls">
+								<a class="btn btn-default" th:href="@{/produtos}"> <i
+									class="glyphicon glyphicon-plus-sign"></i><span class="hidden-xs hidden-sm">Pesquisa</span>
+								</a>
+							</div>
+						</div>
+	
+					</div>
+				</div>
+			</div>
+			
+			<div class="container-fluid">
+					<form method="POST" th:object="${produto}" class="form-vertical  js-form-loading" th:action="@{/produtos/novo}">
+					
+						<rdm:message />
+					
+						<div class="row">
+							<div class="col-sm-4 form-group">
+								<label for="codigoProduto" class="control-label">Cód. Produto</label> 
+								<input id="codigoProduto" type="text" class="form-control" th:field="*{codigoProduto}" readonly="readonly"/>
+							</div>
+	
+							<div class="col-sm-4 form-group">
+								<label for="codigoProdutoInterno" class="control-label">Cód. Interno</label> 
+								<input id="codigoProdutoInterno" type="text" class="form-control" maxlength="18" th:field="*{codigoProdutoInterno}" />
+							</div>
+		
+							<div class="col-sm-4 form-group">
+								<label for="codigoFornecedor" class="control-label">Cód. Fornecedor</label> 
+								<input id="codigoFornecedor" type="text" class="form-control" maxlength="18" th:field="*{codigoFornecedor}" />
+							</div>
+						</div>
+					
+					<div class="row">
+						<div class="col-sm-12 form-group rdm-required" rdm:classforerror="descricao">
+							<label for="descricao" class="control-label">Descrição</label>
+							<input id="descricao" type="text" class="form-control" maxlength="128" th:field="*{descricao}">
+						</div>
+					</div>
+	
+					<div class="row">
+						<div class="col-sm-6 form-group">
+							<label for="descricaoCompleta" class="control-label">Descrição Completa</label>
+							<textarea id="descricaoCompleta" rows="3" class="form-control" maxlength="1024" th:field="*{descricaoCompleta}"></textarea>
+						</div>
+	
+						<div class="col-sm-6 form-group">
+							<label for="observacao" class="control-label">Observação</label>
+							<textarea id="observacao" rows="3" class="form-control" maxlength="1024" th:field="*{observacao}"></textarea>
+						</div>
+					</div>
+					
+			
+					<div class="row">
+						<div class="col-sm-6 form-group">
+							<label for="tags" class="control-label">Tags</label>
+							<input id="tags" type="text" class="form-control" readonly="readonly">
+						</div>
+	
+						<div class="col-sm-6 form-group">
+							<label for="fornecedor" class="control-label">Fornecedor</label>
+							<input id="fornecedor" type="text" class="form-control" readonly="readonly">
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-sm-6 form-group rdm-required" rdm:classforerror="categoria" th:field="*{categoria}">
+							<label for="categoria" class="control-label">Categoria</label>
+							<div class="rdm-field-action">
+								<select id="categoria" class="form-control" th:field="*{categoria}">
+									<option value="">Selecione uma categoria</option>
+										<option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.descricao}">Bolos</option>
+								</select>
+								
+								<div class="rdm-field-action__icon">
+									<a href="#" data-toggle="modal" data-target="#modalCadastroRapidoCategoria">
+										<i class="glyphicon  glyphicon-plus-sign  rdm-glyphicon-large"></i>
+									</a>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-sm-6 form-group rdm-required" rdm:classforerror="unidadeMedida">
+							<label for="unidadeMedida" class="control-label">Unid. Medida</label>
+							<input id="unidadeMedida" type="text" class="form-control" maxlength="5" th:field="*{unidadeMedida}">
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="col-sm-6 form-group">
+							<label for="saldo" class="control-label">Saldo</label>
+							<input id="saldo" type="text" class="form-control  js-plain" maxlength="15" th:field="*{saldo}">
+						</div>
+						
+						<div class="col-sm-6 form-group">
+							<label for="custoProduto" class="control-label">Custo Produto ($)</label>
+							<input id="custoProduto" type="text" class="form-control  js-decimal" maxlength="12" th:field="*{custoProduto}">
+						</div>
+					</div>
+	
+					<div class="row">
+						<div class="col-sm-6 form-group">
+							<label for="markup" class="control-label">Markup (%)</label>
+							<input id="markup" type="text" class="form-control  js-decimal" maxlength="8" th:field="*{markup}">
+						</div>
+						
+						<div class="col-sm-6 form-group">
+							<label for="precoVenda" class="control-label">Preco Venda ($)</label>
+							<input id="precoVenda" type="text" class="form-control  js-decimal" maxlength="12" th:field="*{precoVenda}">
+						</div>
+					</div>
+	
+					<div class="row">
+						<div class="col-sm-6 form-group">
+							<label for="pesoBruto" class="control-label">Peso Bruto (kg)</label>
+							<input id="pesoBruto" type="text" class="form-control  js-weight" maxlength="12" th:field="*{pesoBruto}">
+						</div>
+						
+						<div class="col-sm-6 form-group">
+							<label for="pesoLiquido" class="control-label">Peso Líquido (kg)</label>
+							<input id="pesoLiquido" type="text" class="form-control  js-weight" maxlength="12" th:field="*{pesoLiquido}">
+						</div>
+					</div>
+					
+					<!-- V2 OSJ: Validar tamanho máximo para medidas -->
+					<div class="row">
+						<div class="col-sm-4 form-group">
+							<label for="altura" class="control-label">Altura (m)</label>
+							<input id="altura" type="text" class="form-control  js-measure" maxlength="12" th:field="*{altura}">
+						</div>
+						
+						<div class="col-sm-4 form-group">
+							<label for="largura" class="control-label">Largura (m)</label>
+							<input id="largura" type="text" class="form-control  js-measure" maxlength="12" th:field="*{largura}">
+						</div>
+	
+						<div class="col-sm-4 form-group">
+							<label for="profundidade" class="control-label">Pofundidade (m)</label>
+							<input id="profundidade" type="text" class="form-control js-measure" maxlength="12" th:field="*{profundidade}">
+						</div>
+					</div>
+					
+					<div class="row">
+						<div class="form-group col-sm-12">
+							<input type="hidden" th:field="*{foto}">
+							<input type="hidden" th:field="*{contentType}">
+							
+							<label class="control-label">Foto</label>
+							
+							<div class="js-container-foto-produto" th:attr="data-url-fotos=@{/fotos}">
+								<div id="upload-drop" class="rdm-upload">
+									<i class="glyphicon  glyphicon-cloud-upload"></i>
+									<span>Arraste a foto aqui ou </span>
+									<a class="rdm-upload-form-file">selecione<input id="upload-select" type="file" accept=".jpg,.jpeg,.png"/></a>
+								</div>
+							</div>
+							
+							
+						</div>
+					</div>
+
+					<div class="form-group">
+						<button class="btn  btn-primary" type="submit">Salvar</button>
+					</div>						
+
+					</form>
+					
+			</div>
+			
+			<div th:replace="categoria/CadastroRapidoCategoria :: layout-modal"></div>
+			
+			<th:block th:replace="hbs/FotoProduto"></th:block>
+						
+	  </section>
+	  
+	  <th:block layout:fragment="javascript-extra">
+	  	<script th:src="@{/javascripts/categoria.cadastro-rapido.js}"></script>
+	  	<script th:src="@{/javascripts/vendors/uikit.min.js}"></script>
+	  	<script th:src="@{/javascripts/vendors/upload.min.js}"></script>
+	  	<script th:src="@{/javascripts/vendors/handlebars.min.js}"></script>
+	  	<script th:src="@{/javascripts/produto.upload-foto.js}"></script>
+	  </th:block>
+	  
+	</body>
+</html>

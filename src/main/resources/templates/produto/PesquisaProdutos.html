@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:rdm="http://rdocemagia.orei.com.br"
+	xmlns:layout="htttp://www.ultraq.net.nz/thymeleaf/layout" 
+	layout:decorate="~{layout/LayoutPadrao}">
+<head>
+	<title>Pesquisa de Produtos</title>
+</head>
+
+<body>
+
+
+	<section layout:fragment="conteudo">
+	
+	
+		<div class="page-header">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-sm-10">
+					<h1>Pesquisa de Produtos</h1>
+					</div>
+					<div class="col-sm-2">
+						<div class="aw-page-header-controls">
+							<a class="btn btn-default" th:href="@{/produtos/novo}">
+								<i class="glyphicon glyphicon-plus-sign"></i><span class="hidden-xs hidden-sm">Novo Produto</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="container-fluid">
+			<form method="GET" th:object="${produtoFilter}">
+			
+				<div class="row">
+					<div class="form-group  col-sm-12">
+						<label class="control-label" for="descricao">Descrição</label>
+						<input type="text" class="form-control" id="descricao" autofocus="autofocus" th:field="*{descricao}"/>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="codigo">Código Produto</label>
+						<input type="text" class="form-control" id="codigo" autofocus="autofocus" th:field="*{codigoProduto}"/>
+					</div>
+
+					<div class="form-group  col-sm-8">
+						<label class="control-label" for="observacao">Observação</label>
+						<input type="text" class="form-control" id="observacao" autofocus="autofocus" th:field="*{observacao}"/>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="categoria">Categoria</label>
+						<input type="text" class="form-control" id="categoria" autofocus="autofocus" th:field="*{categoria}"/>
+					</div>
+
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="saldo">Saldo</label>
+						<input type="text" class="form-control" id="saldo" autofocus="autofocus" th:field="*{saldo}"/>
+					</div>
+
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="precoVenda">Preço Venda</label>
+						<input type="text" class="form-control" id="precoVenda" autofocus="autofocus" th:field="*{precoVenda}"/>
+					</div>
+				</div>
+					
+				<button type="submit" class="btn  btn-primary">Pesquisar</button>
+			
+			</form>
+		
+			<div class="table-responsive  bw-tabela-simples">
+				<table class="table  table-hover">
+				
+					<thead>
+						<tr>
+							<th class="table-cervejas-col-foto"></th>
+							<th class="table-produtos-col-codigo">Código</th>
+							<th class="table-produtos-col-descricao">
+								<rdm:order page="${pagina}" field="descricao" text="Descrição" />
+							</th>
+							<th class="table-produtos-col-observacao">Observação</th>
+							<th class="table-produtos-col-categoria">Categoria</th>
+							<th class="table-produtos-col-saldo">Saldo</th>
+							<th class="table-produtos-col-precoVenda">Venda (R$)</th>
+							
+							<th class="table-col-acoes"></th>
+						</tr>
+					</thead>
+	
+					<tbody>
+						<tr th:each="produto : ${pagina.conteudo}">
+							<td class="text-center">
+								<img th:src="@{/fotos/thumbnail.{foto}(foto=${produto.fotoOuMock})}" class="img-responsive" />
+							</td>
+							<td th:text="${produto.codigoProduto}"></td>
+							<td th:text="${produto.descricao}"></td>
+							<td th:text="${produto.observacao}"></td>
+							<td th:text="${produto.categoria.descricao}"></td>
+							<td th:text="${produto.saldo}"></td>
+							<td th:text="${produto.precoVenda}"></td>
+							<td class="text-center">
+								<a class="btn  btn-link  btn-xs  js-tooltip" title="Editar"> 
+									<i class="glyphicon glyphicon-pencil"></i>
+								</a>
+								<a class="btn  btn-link  btn-xs  js-tooltip js-exclusao-btn" title="Excluir" href="#" 
+										th:data-url="@{/produtos/{id}(id=${produto.id})}" th:data-objeto="${produto.descricao}">
+									<i class="glyphicon glyphicon-remove"></i>
+								</a>
+								
+							
+							</td>
+						</tr>
+						<tr th:if="${pagina.vazia}">
+							<td colspan="5">Nenhum produto encontrada</td>
+						</tr>
+					</tbody>
+					
+				</table>
+			</div>
+			
+			<rdm:pagination page=${pagina}/>
+			
+		</div>
+
+	</section>
+</body>
+</html>

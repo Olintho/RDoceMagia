@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns="http://www.w3.org/1999/xhtml" 
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:rdm="http://rdocemagia.orei.com.br"
+	xmlns:layout="htttp://www.ultraq.net.nz/thymeleaf/layout" 
+	layout:decorate="~{layout/LayoutPadrao}">
+<head>
+	<title>Pesquisa de Produtos</title>
+</head>
+
+<body>
+
+
+	<section layout:fragment="conteudo">
+	
+	
+		<div class="page-header">
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-sm-10">
+					<h1>Pesquisa de Produtos</h1>
+					</div>
+					<div class="col-sm-2">
+						<div class="aw-page-header-controls">
+							<a class="btn btn-default" th:href="@{/produtos/novo}">
+								<i class="glyphicon glyphicon-plus-sign"></i><span class="hidden-xs hidden-sm">Novo Produto</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="container-fluid">
+			<form method="GET" th:object="${produtoFilter}">
+			
+				<div class="row">
+					<div class="form-group  col-sm-12">
+						<label class="control-label" for="descricao">Descrição</label>
+						<input type="text" class="form-control" id="descricao" autofocus="autofocus" th:field="*{descricao}"/>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="codigo">Código Produto</label>
+						<input type="text" class="form-control" id="codigo" autofocus="autofocus" th:field="*{codigoProduto}"/>
+					</div>
+
+					<div class="form-group  col-sm-8">
+						<label class="control-label" for="observacao">Observação</label>
+						<input type="text" class="form-control" id="observacao" autofocus="autofocus" th:field="*{observacao}"/>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group  col-sm-4">
+						<label class="control-label" for="categoria">Categoria</label> 
+						<select id="categoria" class="form-control" th:field="*{categoria}">
+							<option value="">Todas as Categorias</option>
+							<option th:each="categoria : ${categorias}" th:text="${categoria.descricao}" th:value="${categoria.id}"></option>
+						</select>
+						
+					</div>
+
+					<div class="form-group  col-sm-4">
+						<label for="saldoDe">Saldo</label>
+						<div class="form-inline">
+							<input type="text" class="form-control  aw-form-control-inline-sm  js-plain" id="saldoDe" maxlength="15" th:field="*{saldoDe}" /> 
+							<label for="saldoAte" class="aw-form-label-between">até</label> 
+							<input type="text" class="form-control  aw-form-control-inline-sm  js-plain" id="saldoAte" maxlength="15" th:field="*{saldoAte}" />
+						</div>
+					</div>
+
+					<div class="form-group  col-sm-4">
+						<label for="preoceVendaDe">Preço de Venda</label>
+						<div class="form-inline">
+							<input type="text" class="form-control  aw-form-control-inline-sm  js-decimal" id="precoVendaDe" maxlength="12" th:field="*{precoVendaDe}"> 
+							<label for="precoVendaAte" class="aw-form-label-between">até</label> 
+							<input type="text" class="form-control  aw-form-control-inline-sm  js-decimal" id="precoVendaAte" maxlength="12" th:field="*{precoVendaAte}" />
+						</div>
+					</div>
+				</div>
+
+				<button type="submit" class="btn  btn-primary">Pesquisar</button>
+			
+			</form>
+		
+			<div class="table-responsive  bw-tabela-simples">
+				<table class="table  table-hover">
+				
+					<thead>
+						<tr>
+							<th class="table-produtos-col-foto"></th>
+							<th class="table-produtos-col-codigo">
+								<rdm:order page="${pagina}" field="id" text="Código" />
+							</th>
+							<th class="table-produtos-col-descricao">
+								<rdm:order page="${pagina}" field="descricao" text="Descrição" />
+							</th>
+							<th class="table-produtos-col-observacao">Observação
+							</th>
+							<th class="table-produtos-col-categoria">
+								<rdm:order page="${pagina}" field="categoria" text="Categoria" />
+							</th>
+							<th class="table-produtos-col-saldo">Saldo</th>
+							<th class="table-produtos-col-precoVenda">Venda (R$)</th>
+							
+							<th class="table-col-acoes"></th>
+						</tr>
+					</thead>
+	
+					<tbody>
+						<tr th:each="produto : ${pagina.conteudo}">
+							<td class="text-center">
+								<img th:src="@{/fotos/thumbnail.{foto}(foto=${produto.fotoOuMock})}" class="img-responsive" />
+							</td>
+							<td th:text="${produto.codigoProduto}"></td>
+							<td th:text="${produto.descricao}"></td>
+							<td th:text="${produto.observacao}"></td>
+							<td th:text="${produto.categoria.descricao}"></td>
+							<td th:text="${produto.saldo}"></td>
+							<td th:text="${produto.precoVenda}"></td>
+							<td class="text-center">
+								<a class="btn  btn-link  btn-xs  js-tooltip" title="Editar"> 
+									<i class="glyphicon glyphicon-pencil"></i>
+								</a>
+								<a class="btn  btn-link  btn-xs  js-tooltip js-exclusao-btn" title="Excluir" href="#" 
+										th:data-url="@{/produtos/{id}(id=${produto.id})}" th:data-objeto="${produto.descricao}">
+									<i class="glyphicon glyphicon-remove"></i>
+								</a>
+								
+							
+							</td>
+						</tr>
+						<tr th:if="${pagina.vazia}">
+							<td colspan="5">Nenhum produto encontrado.</td>
+						</tr>
+					</tbody>
+					
+				</table>
+			</div>
+			
+			<rdm:pagination page=${pagina}/>
+			
+		</div>
+
+	</section>
+</body>
+</html>
